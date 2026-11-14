@@ -38,10 +38,10 @@ public class WordFormatter {
     static String calcDifficulty(String mainWord, int subCount, Config.difficultyThresholds th) {
         int len = mainWord.length();
 
-        if (len <= th.easyMaxMainWordLength && subCount <= th.easyMaxSubWords) {
+        if (len <= th.easyMaxMainWordLength) {
             return "EASY";
         }
-        if (len <= th.mediumMaxMainWordLength && subCount <= th.mediumMaxSubWords) {
+        if (len <= th.mediumMaxMainWordLength) {
             return "MEDIUM";
         }
         return "HARD";

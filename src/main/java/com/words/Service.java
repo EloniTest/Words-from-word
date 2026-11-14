@@ -36,7 +36,33 @@ public class Service {
                 System.out.println(" [skip] " + main + " - только " + found.size() + " подслов");
                 continue;
             }
-            String difficulty = WordFormatter.calcDifficulty(main, found.size(), config.difficultyThresholds);
+
+            // проверка на лимиты
+            int len = main.length();
+            String difficulty;
+            int limit;
+
+            if (len <= config.difficultyThresholds.easyMaxMainWordLength) {
+                difficulty = "EASY";
+                limit = config.difficultyThresholds.easyMaxSubWords;      // 15
+            } else if (len <= config.difficultyThresholds.mediumMaxMainWordLength) {
+                difficulty = "MEDIUM";
+                limit = config.difficultyThresholds.mediumMaxSubWords;    // 30
+            } else {
+                difficulty = "HARD";
+                limit = Integer.MAX_VALUE;
+            }
+
+            // обрезка подслова под лимит
+            if (found.size() > limit) {
+                found = new ArrayList<>(found.subList(0, limit));
+            }
+
+            // если после обрезки вдруг меньше minPass — на всякий случай
+            if (found.size() < minPass) {
+                System.out.println("  [skip] " + main + " — после лимита осталось " + found.size());
+                continue;
+            }
 
             List<Config.sub3_word> subWords = found.stream()
                     .map(Config.sub3_word::new)
