@@ -34,7 +34,7 @@ public class WordFormatter {
         return true;
     }
 
-    //Определение сложности уровня
+    //Определение сложности уровня.
     static String calcDifficulty(String mainWord, int subCount, Config.difficultyThresholds th) {
         int len = mainWord.length();
 

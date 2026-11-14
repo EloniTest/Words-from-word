@@ -37,7 +37,7 @@ public class Service {
                 continue;
             }
 
-            // проверка на лимиты
+            // check for limits
             int len = main.length();
             String difficulty;
             int limit;
